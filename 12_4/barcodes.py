@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 
+#reads a barcode string (containing chars and ? wildcards) from a file and finds the shortest repeating pattern that could regen it
+
 import sys
 
-
+#test every possible pattern and return the first one that does not conflict
 def min_pattern_length(code):
     n = len(code)
     for p in range(1, n + 1):
@@ -29,7 +31,7 @@ def main():
     with open(path) as f:
         codes = [line.strip() for line in f if line.strip()]
     if not separate:
-        # The file is one long barcode wrapped across lines.
+        # remove newlines and treat as one big code
         codes = [''.join(codes)]
         print(f"Barcode length: {len(codes[0])}")
     total = sum(min_pattern_length(c) for c in codes)
